@@ -1,140 +1,156 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <meta description="五十嵐脩平のポートフォリオサイトです">
-    <meta keyword="web制作,HTML,CSS,JavaScript,jQuery,igarashi,shuuhei,五十嵐脩平">
-    <title>Portfolio Site</title>
-    <link rel="stylesheet" type="text/css" href="css/style.css">
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shuuhei Igarashi — Products</title>
+<meta name="description" content="五十嵐 脩平（Shuuhei Igarashi）の自己紹介と、公開中のWebサービス・AIツール・アプリの一覧">
+<meta property="og:title" content="Shuuhei Igarashi — Products">
+<meta property="og:description" content="自己紹介と、公開中のWebサービス・AIツール・アプリの一覧">
+<meta name="theme-color" content="#f6f4ef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f5d50'/%3E%3Cpath d='M9 22V10h7a4 4 0 010 8h-7' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f6f4ef;--fg:#191917;--mute:#6d6b64;--card:#fff;--line:#e4e1d8;--accent:#2f5d50;--accent-bg:#e5efea}
+@media(prefers-color-scheme:dark){:root{--bg:#121211;--fg:#eceae3;--mute:#9b988f;--card:#1b1b19;--line:#2b2b28;--accent:#86cbb4;--accent-bg:#1d2b26}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1080px;margin:0 auto;padding:72px 20px 96px}
+header{margin-bottom:44px}
+.eye{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 14px}
+h1{font:700 clamp(30px,5vw,46px)/1.2 Georgia,"Hiragino Mincho ProN",serif;margin:0 0 14px;letter-spacing:-.01em}
+.lead{color:var(--mute);margin:0;max-width:560px}
+h1 .en{display:block;margin-top:8px;font:400 15px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.04em;color:var(--mute)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.links a{padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--accent);font-size:13px;font-weight:700;text-decoration:none;transition:.15s}
+.links a:hover{border-color:var(--accent)}
+.lead{max-width:640px}
+.bio{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:40px;margin-top:40px}
+.bio h2{font-size:12px;letter-spacing:.14em;color:var(--accent);font-weight:700;margin:0 0 16px}
+.career{margin:0;display:grid;gap:18px}
+.career>div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px}
+.career dt{font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums;padding-top:2px}
+.career dd{margin:0;font-size:13.5px;color:var(--mute)}
+.career dd b{display:block;font-size:14.5px;color:var(--fg);margin-bottom:2px}
+.skills,.points{list-style:none;margin:0;padding:0}
+.skills{display:flex;flex-wrap:wrap;gap:6px}
+.skills li{padding:3px 10px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-size:12px;color:var(--mute)}
+.skills b{color:var(--fg);font-weight:600}
+.skills li{display:inline-flex;gap:6px}
+.points{margin-top:18px;display:grid;gap:8px;font-size:13.5px;color:var(--mute)}
+.points li{padding-left:14px;position:relative}
+.points li:before{content:"";position:absolute;left:0;top:.75em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+@media(max-width:760px){.bio{grid-template-columns:1fr;gap:32px}.career>div{grid-template-columns:1fr;gap:2px}}
+.sec{margin-bottom:28px;padding-top:36px;border-top:1px solid var(--line)}
+.sec h2{font:700 clamp(24px,4vw,32px)/1.2 Georgia,"Hiragino Mincho ProN",serif;margin:0 0 12px}
+.stats{display:flex;gap:28px;margin-top:26px;font-size:13px;color:var(--mute)}
+.stats b{display:block;font:700 26px/1.2 Georgia,serif;color:var(--fg)}
+.bar{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;margin-bottom:20px;border-bottom:1px solid var(--line)}
+input{flex:1 1 180px;min-width:0;padding:8px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--fg);font:inherit;font-size:14px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#cats{display:flex;flex-wrap:wrap;gap:6px}
+button.f{padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--fg);font:inherit;font-size:13px;cursor:pointer;transition:.15s}
+button.f:hover{border-color:var(--accent)}
+button.f[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:transform .15s,border-color .15s,box-shadow .15s}
+.card.live:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 8px 24px -12px rgba(0,0,0,.25)}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute)}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:99px;background:var(--line);color:var(--mute);font-size:12px;font-weight:600}
+.live .badge{background:var(--accent-bg);color:var(--accent)}
+.live .badge:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.card h2{font-size:17px;line-height:1.4;margin:0}
+.card h2 a{color:inherit;text-decoration:none}
+.card h2 a:after{content:"";position:absolute;inset:0;border-radius:14px}
+.card p{margin:0;color:var(--mute);font-size:13.5px;flex:1}
+.ft{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;color:var(--mute);padding-top:10px;border-top:1px solid var(--line)}
+.go{color:var(--accent);font-weight:700}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:48px 0}
+footer{margin-top:64px;color:var(--mute);font-size:12px;text-align:center}
+@media(max-width:520px){main{padding:48px 16px 72px}.stats{gap:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
-<script>
-    console.log("Hello world!!");
-</script>
-
 <body>
-    <header>
-        <div class="title">
-            <h1>Portfolio Site</h1>
-        </div>
-    </header>
-    <nav>
-        <ul class="menu">
-            <li><a href="#name">ABOUT</a></li>
-            <li><a href="#skills">SKILL</a></li>
-            <li><a href="#works">WORKS</a></li>
-            <li><a href="#contact">CONTACT</a></li>
-        </ul>
-    </nav>
-    <div class="contents">
-        <div id="name">
-            <h2><i class="fas fa-glasses"></i><span>ABOUT</span></h2>
-            <div class="about">
-                <img src="img/shuuhei.png" alt="写真">
-            </div>
-            <table>
-                <tbody>
-                    <tr>
-                        <th>Name</th>
-                        <td>五十嵐 脩平(Shuuhei Igarashi)</td>
-                    </tr>
-                    <tr>
-                        <th>Birthday</th>
-                        <td>1993/6/18</td>
-                    </tr>
-                    <tr>
-                        <th>GitHub</th>
-                        <td><a href="https://github.com/shuuheiigarashi">shuuheiigarashi</a></td>
-                    </tr>
-                    <tr>
-                        <th>Qiita</th>
-                        <td><a href="https://qiita.com/IgarashiShuuhei">IgarashiShuuhei</a></td>
-                    </tr>
-                    <tr>
-                        <th>Twitter</th>
-                        <td><a href="https://twitter.com/shuuheifront">shuuheifront</a></td>
-                    </tr>
-                </tbody>
-            </table>
-            <p class="text">ご覧頂きまして誠にありがとうございます。<br>都内でフロントエンドエンジニアとして働いております五十嵐脩平と申します。<br>未経験からコーダーとして働き始めて3 年目になります。
-            </p>
-        </div>
-        <h2 id="skills"><i class="fas fa-laptop-code"></i><span>SKILL</span></h2>
-        <div class="skill">
-            <div class="description">
-                <div class="child1">
-                    <img src="img/html.png" alt="HTML">
-                    <p class="skillname">HTML</p>
-                    <p class="text">HTMLに関しては習熟度は高く、問題なく使用可能です。</p>
-                </div>
-                <div class="child2">
-                    <img src="img/css.png" alt="css">
-                    <p class="skillname">CSS</p>
-                    <p class="text">CSSは使用頻度が多いので習熟度はかなり高いです。Sass,Scssは現在勉強中です。フレームワークとしてはBootstrapが使用できます。</p>
-                </div>
-            </div>
-            <div class="description">
-                <div class="child1">
-                    <img src="img/js.png" alt="JavaScript">
-                    <p class="skillname">JavaScript</p>
-                    <p class="text">
-                        業務ではコーディングというより簡単な修正をメインに行っており、習熟度としてはそれ程高くありません。現在仕事以外の時間を使いJavaScript,jQueryを並行して勉強しております。</p>
-                </div>
-                <div class="child2">
-                    <img src="img/wordpress.png" alt="Wordpress">
-                    <p class="skillname">Wordpress</p>
-                    <p class="text">現在業務で使用しているCMSです。元々あるテーマから複製し再構築して新しいテーマの作成も行っております。</p>
-                </div>
-            </div>
-            <div class="description">
-                <div class="child1">
-                    <img src="img/design.png" alt="design">
-                    <p class="skillname">Illustrator / Photoshop / XD</p>
-                    <p class="text">業務上でデザイナーさんが忙しい時に画像の書き出し、簡単な画像の作成をしています。<br>使いこなせるようになりたいので勉強しております。</p>
-                </div>
-                <div class="child2">
-                    <img src="img/tool.png" alt="tool">
-                    <p class="skillname">tool</p>
-                    <p class="text">テキストエディタはbrackets,sublime
-                        text,VScode。<br>バージョン管理はSourceTree,Bitbucket,Gitlab。<br>プロジェクト管理はbacklogの使用経験があります。</p>
-                </div>
-            </div>
-        </div>
-
-
-        <h2 id="works"><i class="fas fa-pen-fancy"></i><span>WORKS</span></h2>
-        <div class="work">
-            <div>
-                <h3>My Portfolio</h3>
-                <a href="#"><img src="img/shuuhei.png" alt=""></a>
-                <p>ポートフォリオサイトになります。</p>
-            </div>
-            <div>
-                <h3>javascript game</h3>
-                <a href="#"> <img src="img/shuuhei.png" alt=""></a>
-                <p>Coming soon..</p>
-            </div>
-            <div>
-                <h3>my dance history</h3>
-                <a href="#"> <img src="img/shuuhei.png" alt=""></a>
-                <p>Coming soon..</p>
-            </div>
-        </div>
-        <h2 id="contact"><i class="fa fa-envelope"></i><span>CONTACT</span></h2>
-        <p class="text">お問い合わせは下記からお願いいたします。</p>
-        <p class="mail"><a href="mailto:shuuhei.igarashi0618@gmail.com" target="_blank"
-                rel="noopener noreferrer">Gmail</a></p>
-
-        <!-- <div id="T1"></div> -->
-    </div>
-    </div>
-    <footer>
-        <p>igarashi</p>
-    </footer>
+<main>
+<header>
+<p class="eye">About</p>
+<h1>五十嵐 脩平 <span class="en">Shuuhei Igarashi</span></h1>
+<p class="lead">合同会社kinetos 代表。Webエンジニアとして約9年、飲食・求人・通信・設備管理・予約管理などの領域で、フロントエンドを中心に設計から運用保守までを担当してきました。2024年に独立し、受託開発と並行して、自分で企画・開発したWebサービスやAIツールを公開しています。</p>
+<p class="links"><a href="https://kinetos.jp" target="_blank" rel="noopener">kinetos.jp ↗</a><a href="https://github.com/shuuheiigarashi" target="_blank" rel="noopener">GitHub ↗</a></p>
+<div class="bio">
+<section aria-labelledby="ch">
+<h2 id="ch">経歴</h2>
+<dl class="career">
+<div><dt>2026.10 –</dt><dd><b>合同会社kinetos 設立・代表社員</b>Web制作、業務システム開発、AI機能の実装を提供。物流領域のプロダクトを1人で企画・開発・検証。</dd></div>
+<div><dt>2024.07 –</dt><dd><b>個人事業主として独立</b>BtoC向け予約サービス、ECサイト、予約管理システムの開発に参画。フロントエンドを中心に、設計・実装・試験を担当。</dd></div>
+<div><dt>2020 – 2024</dt><dd><b>会社員としてエンジニア</b>社内DXのフロントエンド技術選定と実装、修繕サービスシステムへのテスト・Storybook導入を担当。そのほか、設備・施工管理システムの統合、求人広告サイトの制作と運用保守、通信キャリア向けWebアプリケーションの開発に従事。</dd></div>
+<div><dt>2017 – 2019</dt><dd><b>アルバイトとしてWebコーダー</b>飲食店向けWebサイト・システムの新規開発、機能追加、改修、運用保守を担当。最大5名のチームリーダーを務めた。</dd></div>
+</dl>
+</section>
+<section aria-labelledby="sh">
+<h2 id="sh">スキル</h2>
+<ul class="skills">
+<li><b>TypeScript</b><span>7年</span></li><li><b>React</b><span>6年</span></li><li><b>JavaScript</b><span>7年</span></li><li><b>HTML / CSS</b><span>8年</span></li><li><b>Next.js</b></li><li><b>Vue.js</b></li><li><b>NestJS</b></li><li><b>Node.js</b></li><li><b>AWS</b></li><li><b>Git</b></li>
+</ul>
+<ul class="points">
+<li>新規サービス・新規サイトの立ち上げ</li>
+<li>フロントエンドの技術選定と設計</li>
+<li>5名チームのマネジメント</li>
+<li>企画からMVP開発、ユーザー検証までを1人で推進</li>
+</ul>
+</section>
+</div>
+</header>
+<section class="sec" aria-labelledby="ph">
+<p class="eye">Portfolio</p>
+<h2 id="ph">Products</h2>
+<p class="lead">いま公開していて、実際に開いて触れるものだけを載せています。</p>
+<div class="stats"><div><b id="sl">0</b>公開中のプロダクト</div></div>
+</section>
+<div class="bar">
+<input id="q" type="search" placeholder="検索" aria-label="検索">
+<div id="cats"></div>
+</div>
+<div class="grid" id="g" aria-live="polite"></div>
+<footer>© Shuuhei Igarashi</footer>
+</main>
+<script>
+const P=[
+{n:"kinetos コーポレートサイト",c:"Webサイト",s:"公開中",d:"合同会社kinetosの公式サイト。Webサイト制作・業務システム開発・AI機能の実装について、サービス内容と問い合わせ窓口を掲載。",t:"Next.js / GSAP / React Three Fiber",u:"https://kinetos.jp"},
+{n:"AI解決センター",c:"Webサイト",s:"公開中",d:"すぐ使えるAIツール群と、固定価格の専用AI開発を紹介する総合サイト。契約・議事録・採用・介護・補助金などのツールへの入口。",t:"Next.js",u:"https://ai-solution-center.jp"},
+{n:"AI受託開発・業務自動化",c:"Webサイト",s:"公開中",d:"業務に合わせたAIツールを固定価格で開発する受託サービスの案内サイト。レポート自動化、書類・PDF処理、既存SaaSへのAI追加などのメニューと無料相談窓口。",t:"Next.js",u:"https://custom.ai-solution-center.jp"},
+{n:"デンチョーリネーム Web版",c:"ツール",s:"公開中",d:"請求書PDFを電帳法対応のファイル名（日付_金額_取引先）へ一括変換。無料5件＋¥1,980買い切り。",t:"ブラウザ完結 / Stripe",u:"https://dencho.ai-solution-center.jp"},
+{n:"Catalog Flow",c:"AI SaaS",s:"公開中",d:"建材メーカー等のPDFカタログをAI解析し、検索・絞り込み可能なWebページを自動生成。",t:"Next.js / Claude",u:"https://catalog-flow.ai-solution-center.jp"},
+{n:"物流効率化法 対応AI",c:"AI SaaS",s:"試作",d:"荷待ち・荷役時間の自動記録、国交省報告書の自動生成、CLO向け改善提案。",t:"AI",u:"https://nimachi-zero.jp"},
+{n:"つながらない権利ゲートウェイ",c:"AI SaaS",s:"試作",d:"勤務時間外のSlackメッセージをAIで解析し、従業員の「つながらない権利」を守る。",t:"Slack / AI",u:"https://tsunagaranai.jp"},
+{n:"ContractCheck AI",c:"AI SaaS",s:"試作",d:"契約書をAIでレビューし、リスク箇所を洗い出す。",t:"Next.js / Claude",u:"https://contractcheck.jp"},
+{n:"MinutesAI",c:"AI SaaS",s:"試作",d:"会議の内容から議事録を自動生成。",t:"Next.js / Claude",u:"https://minutes-ai.jp"},
+{n:"JobDraft AI",c:"AI SaaS",s:"試作",d:"求人票の下書きをAIで生成し、NG表現をルールでチェック。",t:"Next.js / Claude",u:"https://jobdraftai.jp"},
+{n:"SubsidyDraft AI",c:"AI SaaS",s:"試作",d:"補助金の申請書類の下書きをAIで作成。",t:"Next.js / Claude",u:"https://subsidydraft.jp"},
+{n:"CareRecord AI",c:"AI SaaS",s:"試作",d:"介護記録の作成をAIで支援。",t:"Next.js / Claude",u:"https://carerecord.jp"},
+{n:"ManualCraft AI",c:"AI SaaS",s:"試作",d:"業務マニュアルをAIで作成。",t:"Next.js / Claude",u:"https://manualcraft.jp"},
+{n:"Chat Widget AI",c:"AI SaaS",s:"試作",d:"サイトに設置するAIチャットウィジェット。リード情報をCSV出力。",t:"Next.js / Prisma",u:"https://widget.ai-solution-center.jp"},
+{n:"ダークパターンAI",c:"AI SaaS",s:"試作",d:"サイトのダークパターンを検出してレポートを出力。",t:"Python / FastAPI",u:"https://darkpatternai.com"},
+{n:"もやす",c:"Web/アプリ",s:"試作",d:"黒歴史を書いて画面上で燃やして灰にするWebサービス。燃やすのは無料、その先に3つの課金。",t:"Web",u:"https://moyasu.lol"},
+{n:"TrainerLineReserve",c:"フィットネス",s:"実装済み",d:"LINEトーク内で完結する、フリーのパーソナルトレーナー向け予約管理SaaS。",t:"LINE",u:"https://linereserve.jp"},
+{n:"AffiliBot",c:"収益化/運用",s:"実装済み",d:"X自動投稿・ブログ・電子書籍・楽天など複数チャネルの収益を一元管理するダッシュボード。",t:"Next.js",u:"https://affilibot.net"}
+];
+const $=id=>document.getElementById(id);
+const cats=["すべて",...new Set(P.map(x=>x.c))];
+let cur="すべて";
+const esc=s=>s.replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const host=u=>new URL(u).hostname.replace(/^www\./,"");
+$("sl").textContent=P.length;
+$("cats").innerHTML=cats.map(c=>`<button class="f" aria-pressed="${c===cur}">${c}</button>`).join("");
+$("cats").onclick=e=>{if(e.target.tagName!=="BUTTON")return;cur=e.target.textContent;[...$("cats").children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===cur));render()};
+$("q").oninput=render;
+function render(){
+  const q=$("q").value.trim().toLowerCase();
+  const r=P.filter(x=>(cur==="すべて"||x.c===cur)&&(!q||(x.n+x.d+x.t+x.c).toLowerCase().includes(q)));
+  $("g").innerHTML=r.length?r.map(x=>`<article class="card${x.u?" live":""}"><div class="top"><span>${x.c}</span><span class="badge">${x.u?"公開中":x.s}</span></div><h2>${x.u?`<a href="${x.u}" target="_blank" rel="noopener">${esc(x.n)}</a>`:esc(x.n)}</h2><p>${esc(x.d)}</p><div class="ft"><span>${esc(x.t)}</span>${x.u?`<span class="go">${host(x.u)} ↗</span>`:""}</div></article>`).join(""):'<p class="empty">該当するプロダクトがありません</p>';
+}
+render();
+</script>
 </body>
-<script src="portfolio.js"></script>
-
 </html>
